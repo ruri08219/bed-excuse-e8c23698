@@ -17,9 +17,11 @@ ENTRY = (
 
 
 def main() -> None:
-    # Gate: UTF-8 text of 1 to 280 characters, not only whitespace.
+    # Gate: UTF-8 text of 1 to 280 characters, not only whitespace,
+    # on one line with no links. Fail loudly here rather than
+    # shipping an entry the sealed scorer would mark invalid.
     assert 1 <= len(ENTRY) <= 280 and ENTRY.strip()
-    assert "\n" not in ENTRY
+    assert "\n" not in ENTRY and "http" not in ENTRY
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
